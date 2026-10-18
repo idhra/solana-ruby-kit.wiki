@@ -16,7 +16,7 @@ class PaymentsController < ApplicationController
     wire_bytes = Base64.strict_decode64(params[:signed_transaction])
 
     # 1. Decode the wallet output and verify every present signature.
-    #    Raises WalletStandard::SIGNATURE_VERIFICATION_FAILED on any mismatch.
+    #    Raises SolanaError::WALLET_STANDARD__SIGNATURE_VERIFICATION_FAILED on any mismatch.
     tx = WS.verify_signed_transaction!(wire_bytes)
 
     # 2. Assert all required signers have signed (no nil slots remain).
